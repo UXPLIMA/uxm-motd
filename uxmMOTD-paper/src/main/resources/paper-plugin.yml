@@ -1,0 +1,22 @@
+name: uxmMOTD
+version: '${version}'
+main: com.uxplima.motd.paper.bootstrap.MotdPlugin
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'The two lines and the icon a player sees in the server list.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+permissions:
+  uxmmotd.admin.version:
+    description: 'Read the version, and the usage line of the bare command.'
+    default: op
+  uxmmotd.admin.reload:
+    description: 'Read the files again without restarting the server.'
+    default: op
+  uxmmotd.admin.maintenance:
+    description: 'Turn maintenance on and off, and read whether it is on.'
+    default: op
+  uxmmotd.admin.doctor:
+    description: 'Ask the plugin how it is.'
+    default: op

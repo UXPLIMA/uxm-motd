@@ -1,0 +1,19 @@
+# Only what the shared uxm catalog lacks.
+
+[versions]
+velocity = "4.1.1"
+# Paper and Velocity both import adventure-bom 5.2.0. It is compileOnly everywhere: each
+# platform ships Adventure and MiniMessage itself.
+adventure = "5.2.0"
+bstats = "3.0.2"
+
+[libraries]
+velocity-api = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
+adventure-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
+adventure-mini = { module = "net.kyori:adventure-text-minimessage", version.ref = "adventure" }
+adventure-plain = { module = "net.kyori:adventure-text-serializer-plain", version.ref = "adventure" }
+adventure-legacy = { module = "net.kyori:adventure-text-serializer-legacy", version.ref = "adventure" }
+bstats-velocity = { module = "org.bstats:bstats-velocity", version.ref = "bstats" }
+
+[bundles]
+adventure = ["adventure-api", "adventure-mini", "adventure-plain", "adventure-legacy"]

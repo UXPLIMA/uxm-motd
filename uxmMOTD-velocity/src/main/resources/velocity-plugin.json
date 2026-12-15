@@ -1,0 +1,10 @@
+{
+  "id": "uxmmotd",
+  "name": "uxmMOTD",
+  "version": "${version}",
+  "description": "The two lines and the icon a player sees in the server list.",
+  "url": "https://www.uxplima.com",
+  "authors": ["UXPLIMA"],
+  "dependencies": [],
+  "main": "com.uxplima.motd.velocity.bootstrap.MotdVelocityPlugin"
+}
