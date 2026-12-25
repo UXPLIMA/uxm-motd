@@ -40,11 +40,11 @@ public enum Keys implements MessageKey {
             "<etag:'ERROR'> <body>Something went wrong while running this command. The console holds the reason."),
     COMMAND_ON_COOLDOWN(
             "command.on-cooldown", "<etag:'ERROR'> <body>Wait <value><time><body> before you use this again."),
+    COMMAND_USAGE_HEADER("command.usage-header", "<h:'Usage'>"),
     COMMAND_HELP_HEADER(
             "command.help-header", "<h:'Help'> <dim>/<value><command> <dim>(<value><page><dim>/<value><pages><dim>)"),
-    COMMAND_HELP_COMMAND("command.help-command", "<value><command>"),
-    COMMAND_HELP_SEPARATOR("command.help-separator", "<dim> : "),
-    COMMAND_HELP_DESCRIPTION("command.help-description", "<subtext><description>"),
+    COMMAND_HELP_ENTRY("command.help-entry", "<value>/<command><dim><arguments> • <subtext><description>"),
+    COMMAND_HELP_ENTRY_BARE("command.help-entry-bare", "<value>/<command><dim><arguments>"),
     COMMAND_HELP_FILL_HINT("command.help-fill-hint", "<subtext>Click to write this command."),
     COMMAND_HELP_PAGE_HINT("command.help-page-hint", "<subtext>Page <value><page>"),
 
@@ -55,7 +55,19 @@ public enum Keys implements MessageKey {
     DOCTOR_WELL("admin.doctor.well", "<tag:'MOTD'> <body>Everything answered."),
     DOCTOR_UNWELL(
             "admin.doctor.unwell",
-            "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it.");
+            "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it."),
+    DOCTOR_CHECK_CONTENT("admin.doctor.check.content", "content"),
+    DOCTOR_CHECK_ICONS("admin.doctor.check.icons", "server icons"),
+    DOCTOR_CONTENT_NONE("admin.doctor.content.none", "no MOTD was read, so the server list shows nothing of ours"),
+    DOCTOR_CONTENT_READ("admin.doctor.content.read", "<count> read"),
+    DOCTOR_ICONS_NONE("admin.doctor.icons.none", "none set, so the server list shows the server's own icon"),
+    DOCTOR_ICONS_UNREADABLE(
+            "admin.doctor.icons.unreadable",
+            "none of the <wanted> icons could be read; an icon must be a 64 by 64 PNG"),
+    DOCTOR_ICONS_READ("admin.doctor.icons.read", "<loaded> read"),
+    DOCTOR_ICONS_SOME("admin.doctor.icons.some", "<loaded> of <wanted> read; the others show the server's own icon");
+    public static final String DOCTOR_CHECKS = "admin.doctor.check";
+
     private final String path;
     private final String defaultTemplate;
 

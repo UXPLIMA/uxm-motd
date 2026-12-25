@@ -26,12 +26,12 @@ import com.uxplima.motd.application.port.MaintenanceStore;
 import com.uxplima.motd.domain.MotdPicker;
 import com.uxplima.motd.domain.font.GlyphAdvances;
 import com.uxplima.motd.domain.font.TextWidth;
-import com.uxplima.motd.paper.adapter.inbound.command.CommandLines;
 import com.uxplima.motd.paper.adapter.inbound.command.MotdCommand;
 import com.uxplima.motd.paper.adapter.inbound.listener.PingListener;
 import com.uxplima.motd.paper.adapter.inbound.listener.PreLoginListener;
 import com.uxplima.motd.paper.adapter.outbound.PaperIcons;
 import com.uxplima.uxmlib.command.annotation.AnnotatedCommands;
+import com.uxplima.uxmlib.command.annotation.CommandMessages;
 import com.uxplima.uxmlib.command.annotation.ConfiguredCommands;
 import com.uxplima.uxmlib.command.annotation.ParamResolvers;
 import com.uxplima.uxmlib.command.annotation.annotations.FromConfig;
@@ -128,7 +128,7 @@ final class PluginModule {
 
         Scheduler scheduler = new PaperScheduler(plugin);
         ParamResolvers resolvers = ParamResolvers.withDefaults()
-                .messages(new CommandLines(messages))
+                .messages(CommandMessages.fromCatalogue(messages))
                 .replacer(FromConfig.class, ConfiguredCommands.load(commands).replacer());
         MotdCommand command = new MotdCommand(
                 settings,

@@ -19,6 +19,7 @@ import com.uxplima.motd.adapter.outbound.PluginSettings;
 import com.uxplima.motd.application.MaintenanceSwitch;
 import com.uxplima.motd.application.message.Keys;
 import com.uxplima.uxmlib.health.HealthCheck;
+import com.uxplima.uxmlib.health.HealthLines;
 import com.uxplima.uxmlib.health.HealthReport;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.MessageKey;
@@ -196,6 +197,7 @@ public final class MotdCommand {
     }
 
     private void say(CommandSource source, HealthReport report) {
+        HealthLines lines = new HealthLines(messages, Keys.DOCTOR_CHECKS);
         for (HealthReport.Entry entry : report.entries()) {
             messages.send(
                     source,
@@ -204,8 +206,8 @@ public final class MotdCommand {
                         case WARN -> Keys.DOCTOR_WARN;
                         case FAIL -> Keys.DOCTOR_FAIL;
                     },
-                    Text.placeholder("check", entry.name()),
-                    Text.placeholder("said", entry.result().message()));
+                    Text.component("check", lines.name(source, entry)),
+                    Text.component("said", lines.said(source, entry)));
         }
         messages.send(source, report.hasFailure() ? Keys.DOCTOR_UNWELL : Keys.DOCTOR_WELL);
     }
